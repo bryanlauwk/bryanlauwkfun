@@ -60,7 +60,6 @@ export default function StudioPreview() {
 
         <section id="work" className="studio-section" aria-labelledby="work-heading">
           <div className="studio-head"><h2 id="work-heading">Selected work</h2><span role="status" aria-live="polite">{isLoading ? "Loading projects…" : `${list.length} project${list.length === 1 ? "" : "s"}`}</span></div>
-          <p className="studio-work-note">Each opens in a new tab.</p>
           <div className="studio-tabs" role="group" aria-label="Filter projects">
             {categories.map(c => <button key={c} type="button" aria-pressed={cat === c} aria-controls="project-grid" onClick={() => selectCategory(c)}>{c}</button>)}
           </div>
@@ -73,7 +72,6 @@ export default function StudioPreview() {
 
         <section id="about" className="studio-about" aria-labelledby="about-heading">
           <div className="studio-about-person">
-            <span>The person behind<br />the studio</span>
             <figure>
               <img src={portrait} alt="Bryan Lau Wai Kit, the person behind 881230.studio" width={1024} height={1024} loading="lazy" />
               <figcaption>Bryan Lau Wai Kit</figcaption>
