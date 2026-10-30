@@ -51,10 +51,8 @@ export default function StudioPreview() {
 
         <section id="featured-project" className="studio-featured" aria-labelledby="featured-heading">
           <div className="studio-featured-copy">
-            <p className="studio-eyebrow">Start here</p>
             <h2 id="featured-heading">A very Malaysian<br />obstacle course.</h2>
             <p>A browser runner for the KL Durian Experience Centre. Dodge the durians. Survive if you can.</p>
-            <p className="studio-contribution">Game concept &amp; interactive experience</p>
             {featured && featuredHref ? <a className="studio-button" href={featuredHref} target="_blank" rel="noopener noreferrer">Play Giant Durian Run ↗<span className="sr-only"> (opens in a new tab)</span></a> : <a className="studio-link" href="#work">Explore the collection ↘</a>}
           </div>
           {featured ? <a className="studio-featured-image" href={featuredHref ?? "#work"} target={featuredHref ? "_blank" : undefined} rel={featuredHref ? "noopener noreferrer" : undefined} aria-label="Open Giant Durian Run (opens in a new tab)"><StudioProjectImage project={featured} eager /></a> : <div className="studio-feature-placeholder"><span>GIANT<br />DURIAN RUN</span></div>}
