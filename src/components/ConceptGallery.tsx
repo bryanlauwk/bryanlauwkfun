@@ -9,13 +9,9 @@ const concepts = [
 
 export default function ConceptGallery() {
   return (
-    <section id="concepts" className="studio-concepts" aria-labelledby="concepts-title" aria-describedby="concepts-description">
+    <section id="concepts" className="studio-concepts" aria-labelledby="concepts-title">
       <div className="studio-concepts-intro">
-        <div>
-          <p className="studio-concepts-eyebrow">An open sketchbook</p>
-          <h2 id="concepts-title">Not Yet<br />Real</h2>
-        </div>
-        <p id="concepts-description">Sketches and objects that don’t exist. Yet.</p>
+        <h2 id="concepts-title">Not Yet<br />Real</h2>
       </div>
       <div className="studio-concepts-grid">
         {concepts.map((concept) => (

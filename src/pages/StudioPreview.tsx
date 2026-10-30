@@ -51,10 +51,8 @@ export default function StudioPreview() {
 
         <section id="featured-project" className="studio-featured" aria-labelledby="featured-heading">
           <div className="studio-featured-copy">
-            <p className="studio-eyebrow">Start here</p>
             <h2 id="featured-heading">A very Malaysian<br />obstacle course.</h2>
             <p>A browser runner for the KL Durian Experience Centre. Dodge the durians. Survive if you can.</p>
-            <p className="studio-contribution">Game concept &amp; interactive experience</p>
             {featured && featuredHref ? <a className="studio-button" href={featuredHref} target="_blank" rel="noopener noreferrer">Play Giant Durian Run ↗<span className="sr-only"> (opens in a new tab)</span></a> : <a className="studio-link" href="#work">Explore the collection ↘</a>}
           </div>
           {featured ? <a className="studio-featured-image" href={featuredHref ?? "#work"} target={featuredHref ? "_blank" : undefined} rel={featuredHref ? "noopener noreferrer" : undefined} aria-label="Open Giant Durian Run (opens in a new tab)"><StudioProjectImage project={featured} eager /></a> : <div className="studio-feature-placeholder"><span>GIANT<br />DURIAN RUN</span></div>}
@@ -62,7 +60,6 @@ export default function StudioPreview() {
 
         <section id="work" className="studio-section" aria-labelledby="work-heading">
           <div className="studio-head"><h2 id="work-heading">Selected work</h2><span role="status" aria-live="polite">{isLoading ? "Loading projects…" : `${list.length} project${list.length === 1 ? "" : "s"}`}</span></div>
-          <p className="studio-work-note">Each opens in a new tab.</p>
           <div className="studio-tabs" role="group" aria-label="Filter projects">
             {categories.map(c => <button key={c} type="button" aria-pressed={cat === c} aria-controls="project-grid" onClick={() => selectCategory(c)}>{c}</button>)}
           </div>
@@ -75,7 +72,6 @@ export default function StudioPreview() {
 
         <section id="about" className="studio-about" aria-labelledby="about-heading">
           <div className="studio-about-person">
-            <span>The person behind<br />the studio</span>
             <figure>
               <img src={portrait} alt="Bryan Lau Wai Kit, the person behind 881230.studio" width={1024} height={1024} loading="lazy" />
               <figcaption>Bryan Lau Wai Kit</figcaption>
