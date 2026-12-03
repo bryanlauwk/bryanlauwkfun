@@ -1,14 +1,12 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
 import DropDetail from "@/pages/DropDetail";
 import { projectDestination } from "@/lib/project-destination";
 import type { Project } from "@/hooks/useProjects";
 
 const state = vi.hoisted(() => ({ data: [] as Project[], isLoading: false, isError: false, isFetching: false, refetch: vi.fn() }));
 vi.mock("@/hooks/useProjects", () => ({ usePublicProjects: () => state }));
-vi.mock("@/hooks/useVisitorCounter", () => ({ useVisitorCounter: vi.fn() }));
 vi.mock("@/hooks/useSEO", () => ({ useSEO: vi.fn() }));
 // Public catalogue snapshot checked on 2026-09-22.
 const catalogue = [
@@ -41,7 +39,7 @@ it.each(["", "javascript:alert(1)", "data:text/html,hi", "broken URL"])("rejects
 });
 
 function renderNotes() {
-  render(<HelmetProvider><MemoryRouter initialEntries={["/drops/badminton-clash"]}><Routes><Route path="/drops/:slug" element={<DropDetail />} /></Routes></MemoryRouter></HelmetProvider>);
+  render(<MemoryRouter initialEntries={["/drops/badminton-clash"]}><Routes><Route path="/drops/:slug" element={<DropDetail />} /></Routes></MemoryRouter>);
 }
 it("does not crash an existing notes page when its project URL is invalid", () => {
   state.data[0].href = "not a URL";

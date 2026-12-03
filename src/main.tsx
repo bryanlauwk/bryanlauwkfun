@@ -1,5 +1,4 @@
 import { createRoot } from "react-dom/client";
-import { HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { handleResizeObserverWarning, installFrameScheduledResizeObserver } from "./lib/resize-observer-warning";
 import App from "./App.tsx";
@@ -32,9 +31,7 @@ try {
   observer.observe(rootElement, { childList: true });
   root.render(
     <ErrorBoundary>
-      <HelmetProvider>
-        <App />
-      </HelmetProvider>
+      <App />
     </ErrorBoundary>
   );
 } catch (err) {
