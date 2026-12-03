@@ -23,6 +23,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -49,6 +50,7 @@ export type Database = {
           updated_at: string
           view_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -80,6 +82,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -118,6 +121,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -146,6 +150,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           balloon_text?: string
           created_at?: string
@@ -178,6 +183,7 @@ export type Database = {
           label: string
           page_path: string
         }
+        ComputedFields: never
         Insert: {
           area_key?: string
           created_at?: string
@@ -200,6 +206,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -219,7 +226,7 @@ export type Database = {
     Functions: {
       get_page_view_count: { Args: { p_path: string }; Returns: number }
       get_stamp_reaction_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           area_key: string
           label: string
