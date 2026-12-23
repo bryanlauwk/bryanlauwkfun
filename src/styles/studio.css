@@ -54,6 +54,16 @@
 .studio-meta>span{font:400 12px/1.5 "JetBrains Mono",monospace;text-transform:uppercase;color:hsl(var(--s-mute))}
 .studio-card-action{display:inline-block;margin-top:8px;color:hsl(var(--s-accent));font-weight:600;font-size:14px;line-height:1.6}
 .studio-card-unavailable{opacity:.75}
+@media(max-width:640px){
+  .studio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .studio-card .studio-meta{margin-top:10px;gap:6px}
+  .studio-card .studio-meta h3{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+  .studio-card .studio-meta p{font-size:13px;line-height:1.5;margin-top:6px}
+  .studio-card .studio-meta>span{font-size:10px;overflow-wrap:anywhere}
+  .studio-card-action{font-size:12px;line-height:1.5;margin-top:6px}
+  .studio-card .studio-image-fallback{padding:10px;font-size:16px;overflow-wrap:anywhere}
+  .studio-card .studio-image-fallback small{font-size:10px;margin-top:6px}
+}
 .studio-notice{padding:14px 16px;background:#e8e4dc;font-size:14px;line-height:1.6;margin-bottom:20px}
 .studio-notice button{margin-left:8px;min-height:44px;text-decoration:underline;background:none;border:0}
 .studio-empty{padding:32px 0;font-size:16px}
