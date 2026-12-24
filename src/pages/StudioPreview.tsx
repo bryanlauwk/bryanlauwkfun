@@ -11,6 +11,7 @@ import StudioHero from "@/components/StudioHero";
 import StudioContactFooter from "@/components/StudioContactFooter";
 import ConceptGallery from "@/components/ConceptGallery";
 import { homepageSocial } from "@/lib/social-preview";
+import { bundledPublicProjects } from "@/data/public-projects";
 
 export default function StudioPreview() {
   useSEO({
@@ -26,7 +27,9 @@ export default function StudioPreview() {
   const location = useLocation();
   const cat = readCategory(params.get("category"));
   const list = useMemo(() => projects.filter(p => cat === "All" || projectPresentation(p).category === cat), [projects, cat]);
-  const featured = projects.find(p => { try { return new URL(p.href).hostname === "kldex.bryanlauwk.fun"; } catch { return false; } });
+  const isFeatured = (p: { href: string }) => { try { return new URL(p.href).hostname === "kldex.bryanlauwk.fun"; } catch { return false; } };
+  // While the live list loads, the saved entry keeps the featured spot from flashing a placeholder.
+  const featured = isLoading ? bundledPublicProjects.find(isFeatured) : projects.find(isFeatured);
   const featuredHref = projectDestination(featured?.href);
 
   // Preserve links shared before the studio redesign.

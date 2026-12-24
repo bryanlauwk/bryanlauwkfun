@@ -44,8 +44,8 @@
 .studio-tabs button:hover:not([aria-pressed=true]){border-color:hsl(var(--s-accent));color:hsl(var(--s-accent))}
 .studio-grid{display:grid;gap:36px 24px}
 .studio-card{display:block;min-width:0}
-.studio-img{display:block;width:100%;height:0;padding-top:62.5%;position:relative;overflow:hidden;background:hsl(var(--s-ink)/.06)}
-.studio-img img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:hsl(var(--s-bg));transition:filter .2s}
+.studio-img{display:block;width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;background:hsl(var(--s-ink)/.06)}
+.studio-img img{position:absolute;inset:8px;display:block;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;object-position:center;background:hsl(var(--s-bg));transition:opacity .2s}
 .studio-image-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font:800 clamp(20px,3vw,32px)/1.15 Archivo,sans-serif}
 .studio-image-fallback small{font:400 12px/1.5 "JetBrains Mono",monospace;margin-top:12px}
 .studio-card:hover .studio-card-action{text-decoration:underline;text-underline-offset:4px}
@@ -149,7 +149,8 @@
 @media(max-width:640px){.studio-top{padding:2px 0}.studio-top a{min-height:40px}.studio-top>.studio-home{display:none}.studio-top nav{width:100%;justify-content:flex-end}}
 
 /* Shared precision framing for work, portrait and object studies. */
-.studio-img,.studio-about-person img,.studio-concept img{border:1px solid hsl(var(--s-line));padding:8px;background:hsl(var(--s-bg))}
+.studio-img{border:1px solid hsl(var(--s-line));background:hsl(var(--s-bg))}
+.studio-about-person img,.studio-concept img{border:1px solid hsl(var(--s-line));padding:8px;background:hsl(var(--s-bg))}
 .studio-featured-image,.studio-card,.studio-about-person figure,.studio-concept{position:relative}
 .studio-featured-image:after,.studio-about-person figure:after,.maker-footer-scene:after{content:"+";position:absolute;right:-7px;top:-10px;background:hsl(var(--s-bg));color:hsl(var(--s-accent));font:400 20px/1 "JetBrains Mono",monospace;pointer-events:none}
 .studio-meta{border-top:1px solid hsl(var(--s-line)/.3);padding-top:12px}
@@ -157,4 +158,4 @@
 .studio-card-action{font:500 12px/1.5 "JetBrains Mono",monospace}
 .studio-card:hover .studio-img,.studio-card:focus-visible .studio-img{border-color:hsl(var(--s-accent))}
 .studio-head{padding-bottom:12px;border-bottom:1px solid hsl(var(--s-line)/.3)}
-@media(max-width:640px){.studio-img,.studio-concept img{padding:4px}.studio-meta{padding-top:10px}.studio-about .studio-about-roles{line-height:1.8}}
+@media(max-width:640px){.studio-concept img{padding:4px}.studio-img img{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}.studio-meta{padding-top:10px}.studio-about .studio-about-roles{line-height:1.8}}
