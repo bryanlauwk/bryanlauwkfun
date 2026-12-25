@@ -9,3 +9,5 @@
 - [x] Remove unreferenced legacy images while preserving current site artwork and icons.
 - [x] Remove retired components and unused UI primitives without changing current pages or admin tools.
 - [x] Verify homepage, project navigation, first-paint shell, and regression tests after cleanup.
+- [x] Align homepage navigation, gallery, portraits, and loading states with the technical card styling.
+- [x] Verify homepage styling on phone and desktop, regression tests, and first-paint parity.
