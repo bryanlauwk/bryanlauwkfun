@@ -39,7 +39,7 @@ it.each(["", "javascript:alert(1)", "data:text/html,hi", "broken URL"])("rejects
 });
 
 function renderNotes() {
-  render(<MemoryRouter initialEntries={["/drops/badminton-clash"]}><Routes><Route path="/drops/:slug" element={<DropDetail />} /></Routes></MemoryRouter>);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={["/drops/badminton-clash"]}><Routes><Route path="/drops/:slug" element={<DropDetail />} /></Routes></MemoryRouter>);
 }
 it("does not crash an existing notes page when its project URL is invalid", () => {
   state.data[0].href = "not a URL";

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useSEO } from "@/hooks/useSEO";
 
 /**
@@ -33,7 +33,6 @@ export default function Auth() {
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { toast } = useToast();
   const next = safeNext(searchParams.get("next"));
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -42,7 +41,7 @@ export default function Auth() {
 
     try {
       await signIn(email, password);
-      toast({ title: "Signed in successfully!" });
+      toast.success("Signed in successfully!");
       if (next) {
         // OAuth consent (or another same-origin flow) is waiting for us.
         window.location.href = next;
@@ -50,11 +49,7 @@ export default function Auth() {
         navigate("/admin");
       }
     } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      });
+      toast.error("Error", { description: error.message });
     } finally {
       setIsLoading(false);
     }

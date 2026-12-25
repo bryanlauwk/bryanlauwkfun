@@ -22,7 +22,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import {
   Loader2, Plus, Pencil, Trash2, ExternalLink, ArrowLeft, Copy, GripVertical, AlertCircle, Gamepad2, MessageSquare, FolderKanban, Handshake, Stamp, Upload, RefreshCw,
 } from "lucide-react";
@@ -144,7 +144,6 @@ export default function Admin() {
   });
   const navigate = useNavigate();
   const { user, isAdmin, loading: authLoading, signOut } = useAuth();
-  const { toast } = useToast();
 
   // Only fetch data when user is confirmed admin
   const shouldFetchData = !authLoading && !!user && isAdmin;
@@ -176,10 +175,10 @@ export default function Admin() {
   const sponsorFileRef = useRef<HTMLInputElement>(null);
 
   const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
-  const fail = (title: string) => (error: Error) => toast({ title, description: error.message, variant: "destructive" });
+  const fail = (title: string) => (error: Error) => toast.error(title, { description: error.message });
   /** Runs a mutation and toasts its success message or the error. */
   const attempt = async (action: () => Promise<unknown>, success: string | { title: string; description: string }) => {
-    try { await action(); toast(typeof success === "string" ? { title: success } : success); return true; }
+    try { await action(); toast.success(typeof success === "string" ? success : success.title, typeof success === "string" ? undefined : { description: success.description }); return true; }
     catch (error) { fail("Error")(error as Error); return false; }
   };
   const projectList = useSortableList(projects, reorderProjects.mutateAsync, fail("Error reordering"));
@@ -191,7 +190,7 @@ export default function Admin() {
     if (authLoading) return;
     if (!user) navigate("/auth");
     else if (!isAdmin) {
-      toast({ title: "Access Denied", description: "You don't have admin privileges.", variant: "destructive" });
+      toast.error("Access Denied", { description: "You don't have admin privileges." });
       navigate("/");
     }
   }, [authLoading, user, isAdmin, navigate, toast]);
@@ -208,7 +207,7 @@ export default function Admin() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title.trim()) {
-      toast({ title: "Title required", description: "Please enter a project title.", variant: "destructive" });
+      toast.error("Title required", { description: "Please enter a project title." });
       return;
     }
     const submitData = { ...formData, tag: formData.tag.trim() || null };
@@ -227,7 +226,7 @@ export default function Admin() {
   // updated_at stamp). Hand-picked custom images are protected from deletion.
   const handleRecapture = (project: Project) => {
     if (project.image_url && !isStoredAutoCapture(project.image_url)) {
-      toast({ title: "Custom image protected", description: "This preview was uploaded by hand and won't be replaced." });
+      toast("Custom image protected", { description: "This preview was uploaded by hand and won't be replaced." });
     } else if (project.image_url) {
       attempt(() => updateProject.mutateAsync({ id: project.id, image_url: null }), { title: "Preview refreshed", description: "A fresh live screenshot is being captured now." });
     } else {
@@ -257,7 +256,7 @@ export default function Admin() {
 
   const handleSponsorSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!sponsorForm.name.trim()) { toast({ title: "Name required", variant: "destructive" }); return; }
+    if (!sponsorForm.name.trim()) { toast.error("Name required"); return; }
     const ok = await attempt(async () => {
       const data = {
         name: sponsorForm.name.trim(),

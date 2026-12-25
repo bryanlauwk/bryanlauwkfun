@@ -1,5 +1,4 @@
 import { useEffect, lazy, Suspense } from "react";
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -40,9 +39,8 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false}>
-            <Toaster />
-            <Sonner />
-            <BrowserRouter>
+            <Sonner closeButton />
+            <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
               <Suspense fallback={<StudioState title="Opening your page…"><p role="status">Just a moment.</p></StudioState>}>
               <Routes>
                 <Route path="/" element={<StudioPreview />} />

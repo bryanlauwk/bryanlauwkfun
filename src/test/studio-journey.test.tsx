@@ -22,10 +22,10 @@ beforeEach(() => {
 afterEach(cleanup);
 function Location() { const l = useLocation(); return <div data-testid="location">{l.search}{l.hash}</div>; }
 function renderStudio(entry = "/") {
-  return render(<MemoryRouter initialEntries={[entry]}><StudioPreview /><Location /></MemoryRouter>);
+  return render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={[entry]}><StudioPreview /><Location /></MemoryRouter>);
 }
 function renderDrop(slug: string) {
-  return render(<MemoryRouter initialEntries={["/drops/" + slug]}><Routes><Route path="/drops/:slug" element={<DropDetail />} /></Routes></MemoryRouter>);
+  return render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={["/drops/" + slug]}><Routes><Route path="/drops/:slug" element={<DropDetail />} /></Routes></MemoryRouter>);
 }
 describe("current studio visitor journey", () => {
   it("shows the hero portrait and keeps the existing portrait in the bio", () => {
