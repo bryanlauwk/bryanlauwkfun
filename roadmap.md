@@ -11,5 +11,5 @@
 - [x] Verify homepage, project navigation, first-paint shell, and regression tests after cleanup.
 - [x] Align homepage navigation, gallery, portraits, and loading states with the technical card styling.
 - [x] Verify homepage styling on phone and desktop, regression tests, and first-paint parity.
-- [ ] Consolidate sign-in, admin and app alerts into one notification system and remove unused alert code.
-- [ ] Enable supported router future flags and verify alerts, navigation, tests and first-paint parity.
+- [x] Consolidate sign-in, admin and app alerts into one notification system and remove unused alert code.
+- [x] Enable supported router future flags and verify alerts, navigation, tests and first-paint parity.
