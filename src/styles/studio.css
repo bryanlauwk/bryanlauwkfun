@@ -36,7 +36,7 @@
 .studio-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .studio-img{display:block;width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;border:1px solid hsl(var(--s-line)/.4);background:hsl(var(--s-bg))}
 .studio-img img{position:absolute;inset:8px;display:block;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;object-position:center;background:hsl(var(--s-bg));transition:opacity .2s}
-.studio-image-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font:800 clamp(20px,3vw,32px)/1.15 Archivo,sans-serif}
+.studio-image-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font:800 clamp(20px,3vw,32px)/1.15 Archivo,sans-serif;transition:opacity .2s;pointer-events:none}
 .studio-image-fallback small{font:400 12px/1.5 "JetBrains Mono",monospace;margin-top:12px}
 .studio-card:hover .studio-card-action{text-decoration:underline;text-underline-offset:4px}
 .studio-meta{display:flex;flex-direction:column;gap:10px;margin-top:12px;width:100%}
@@ -137,3 +137,4 @@
 .studio-card:hover .studio-img,.studio-card:focus-visible .studio-img{border-color:hsl(var(--s-accent))}
 .studio-head{padding-bottom:12px;border-bottom:1px solid hsl(var(--s-line)/.3)}
 @media(max-width:640px){.maker-footer-scene{padding:4px}.studio-concept img{padding:4px}.studio-img img{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}.studio-about .studio-about-roles{line-height:1.8}}
+@media(max-width:360px){.studio-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.studio-tabs button{width:100%;padding-left:6px;padding-right:6px}}

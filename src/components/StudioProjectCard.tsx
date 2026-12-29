@@ -9,9 +9,10 @@ export function StudioProjectImage({ project, eager = false }: { project: Projec
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   // Keep the title placeholder visible until the picture has actually arrived.
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const isLoaded = Boolean(src && loadedSrc === src);
   return <div className="studio-img">
-    <span className="studio-image-fallback" aria-hidden="true">{project.title}<small>Open the experience ↗</small></span>
-    {src && src !== failedSrc && <img src={src} alt={`${project.title} preview`} width={1200} height={750} loading={eager ? "eager" : "lazy"} decoding="async" style={{ opacity: loadedSrc === src ? 1 : 0 }} ref={el => { if (el?.complete && el.naturalWidth > 0) setLoadedSrc(src); }} onLoad={() => setLoadedSrc(src)} onError={() => setFailedSrc(src)} />}
+    <span className="studio-image-fallback" aria-hidden="true" style={{ opacity: isLoaded ? 0 : 1 }}>{project.title}<small>Open the experience ↗</small></span>
+    {src && src !== failedSrc && <img src={src} alt={`${project.title} preview`} width={1200} height={750} loading={eager ? "eager" : "lazy"} decoding="async" style={{ opacity: isLoaded ? 1 : 0 }} ref={el => { if (el?.complete && el.naturalWidth > 0) setLoadedSrc(src); }} onLoad={() => setLoadedSrc(src)} onError={() => setFailedSrc(src)} />}
   </div>;
 }
 
