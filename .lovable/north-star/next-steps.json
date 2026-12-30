@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "run_id": "01a2c612-6288-7874-853b-0055a92b3d15",
+  "refreshed_at": "2026-12-30T08:32:23.699220516Z",
+  "nudged_at": "2026-12-30T08:30:18.877Z",
+  "title": "Next steps to get curious visitors playing experiments",
+  "period": "23 to 30 December 2026",
+  "window": {
+    "from": "2026-12-23",
+    "to": "2026-12-30",
+    "visits": 20
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "share-experiment-on-linkedin",
+      "lane": "reach",
+      "title": "Share Giant Durian Run with five contacts on LinkedIn",
+      "status": "open",
+      "why": "Only 20 visits reached the studio in the last 7 days: 16 came directly and 4 from LinkedIn.",
+      "problem": "Few curious people find the studio's experiments yet",
+      "cause": "Only 20 visits arrived in 7 days, most typed in directly, so few people ever get to open and play an experiment.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Experiments opened from the studio each week",
+        "baseline": 6,
+        "window_days": 14
+      },
+      "cta": "Draft the LinkedIn messages",
+      "change": "Draft a Giant Durian Run post and five personal notes, so contacts play it and pass it on.",
+      "message": "Help me share Giant Durian Run with five contacts on LinkedIn: draft a short post and five personal messages that I'll review and send myself. Only 20 visits came to the studio last week, 4 of them from LinkedIn. Ask me which contacts to write to. This is step share-experiment-on-linkedin in .lovable/north-star/next-steps.json.",
+      "context": "Visits 2026-12-23 to 2026-12-30: 20, no automated visits found; 3 of 20 visits opened an experiment from the home page, 6 openings in all (clicks on the featured game and the project cards). This is action 1 of the saved growth plan (2026-10-20), still to do: share one playable project with five existing contacts, asking for feedback or one introduction rather than a generic reshare; the user reviews and sends. Tag the homepage link with utm_source=linkedin and utm_medium=social. Use the marketing skill, then social-post for the drafts."
+    },
+    {
+      "id": "experiments-in-motion-video",
+      "lane": "reach",
+      "title": "Make a short video of the experiments being played",
+      "status": "open",
+      "problem": "Visitors see only still pictures of games meant to be played",
+      "cause": "The home page shows each experiment as a still screenshot, so a newcomer can't see what playing feels like before picking one.",
+      "kind": "feature",
+      "source": "video",
+      "target": {
+        "metric": "Experiments opened from the studio each week",
+        "baseline": 6,
+        "window_days": 28
+      },
+      "cta": "Make the video",
+      "change": "Add a short looping clip of Giant Durian Run and two other games to the featured spot.",
+      "message": "Make a short video of the studio's experiments being played, starting with Giant Durian Run, and put it in the featured spot on the home page so I can also share it. Right now the home page only shows still screenshots. This is step experiments-in-motion-video in .lovable/north-star/next-steps.json.",
+      "context": "The app has no video today: the featured spot and every project card show a still image or a live screenshot. 6 experiment openings in 20 visits from 2026-12-23 to 2026-12-30. Use video-router; a video spends credits. Keep the clip light so the home page stays fast, and keep the existing link to play the game."
+    },
+    {
+      "id": "run-deep-security-scan",
+      "lane": "launch",
+      "title": "Run a deep security scan of the studio",
+      "status": "open",
+      "problem": "The studio's sign-in and saved messages have never had a deep check",
+      "cause": "No deep security scan has run yet. It checks whether a visitor could see or change what the app keeps, such as messages visitors send.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Run the security scan",
+      "change": "Run a deep security scan of the app, so visitors' messages and admin pages stay closed to others.",
+      "message": "Run a deep security scan of my studio app. None has run yet, and the app has an admin sign-in and keeps messages visitors send. This is step run-deep-security-scan in .lovable/north-star/next-steps.json.",
+      "context": "Project facts: last deep security scan never. The app has an admin sign-in and a backend that keeps visitor messages and reactions. This review found no page that shows people's data to others."
+    },
+    {
+      "id": "check-app-for-bugs",
+      "lane": "launch",
+      "title": "Check the studio for bugs",
+      "status": "open",
+      "problem": "The studio has changed since its last bug check",
+      "cause": "The last check ran on 28 September 2026. A check looks through the app and lists what is broken, so you can pick what to fix.",
+      "kind": "change",
+      "source": "qa-review",
+      "cta": "Check for bugs",
+      "change": "Run a bug check across the whole app, so you can see what's broken and choose what to fix.",
+      "message": "Check my studio app for bugs and list what you find, so I can choose what to fix. The last check was on 28 September 2026. This is step check-app-for-bugs in .lovable/north-star/next-steps.json.",
+      "context": "QA review status: last 28 September 2026, due; 170 files in the project; the app keeps data in a backend and has an admin sign-in. No open Project monitoring findings. Use the check-for-bugs skill; list findings only, fix nothing in this step."
+    }
+  ]
+}
