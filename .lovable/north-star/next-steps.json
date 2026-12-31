@@ -69,15 +69,10 @@
       "id": "check-app-for-bugs",
       "lane": "launch",
       "title": "Check the studio for bugs",
-      "status": "open",
-      "problem": "The studio has changed since its last bug check",
-      "cause": "The last check ran on 28 September 2026. A check looks through the app and lists what is broken, so you can pick what to fix.",
+      "status": "done",
+      "date": "2026-12-31",
       "kind": "change",
-      "source": "qa-review",
-      "cta": "Check for bugs",
-      "change": "Run a bug check across the whole app, so you can see what's broken and choose what to fix.",
-      "message": "Check my studio app for bugs and list what you find, so I can choose what to fix. The last check was on 28 September 2026. This is step check-app-for-bugs in .lovable/north-star/next-steps.json.",
-      "context": "QA review status: last 28 September 2026, due; 170 files in the project; the app keeps data in a backend and has an admin sign-in. No open Project monitoring findings. Use the check-for-bugs skill; list findings only, fix nothing in this step."
+      "source": "qa-review"
     }
   ]
 }
