@@ -4,7 +4,7 @@ import { safeSupabase as supabase } from "@/integrations/supabase/safe-client";
 import { bundledPublicProjects } from "@/data/public-projects";
 
 export interface Project {
-  category?: "Games" | "Web experiences" | "Objects";
+  category?: "Games" | "Web experiences" | "Objects" | null;
   id: string;
   title: string;
   description: string | null;
@@ -163,6 +163,7 @@ export function useDuplicateProject() {
           is_visible: false, // Start hidden
           show_text_overlay: project.show_text_overlay,
           tag: project.tag,
+          category: project.category ?? null,
         })
         .select()
         .single();

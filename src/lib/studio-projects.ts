@@ -12,10 +12,13 @@ export function projectPresentation(project: Project) {
   const category = project.category ?? metadata?.category ?? "Web experiences";
   return {
     category,
-    summary: metadata?.description ?? project.description ?? "An idea to explore.",
+    // The live description edited in admin wins; the snapshot only fills gaps.
+    summary: project.description?.trim() || metadata?.description || "An idea to explore.",
     action: category === "Games" ? "Play" : "Explore",
   };
 }
+/** A project without a web address is stored as "#", which cards show as "In progress". */
+export const projectHrefForSave = (value: string) => value.trim() || "#";
 export function readCategory(value: string | null): StudioCategory {
   return categories.find(c => c.toLowerCase().replace(/ /g, "-") === value) ?? "All";
 }

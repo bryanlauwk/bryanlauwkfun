@@ -27,6 +27,7 @@ import {
   Loader2, Plus, Pencil, Trash2, ExternalLink, ArrowLeft, Copy, GripVertical, AlertCircle, Gamepad2, MessageSquare, FolderKanban, Handshake, Stamp, Upload, RefreshCw,
 } from "lucide-react";
 import { previewSrcFor, isStoredAutoCapture } from "@/lib/preview";
+import { projectPresentation, projectHrefForSave } from "@/lib/studio-projects";
 import { useAdminStampReactions } from "@/hooks/useStampReactions";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
@@ -35,7 +36,8 @@ import { format } from "date-fns";
 import { useSEO } from "@/hooks/useSEO";
 
 const DEFAULT_GRADIENT = "bg-gradient-to-br from-pink-400 to-rose-500";
-const emptyProject = { title: "", description: "", href: "#", tag: "", is_visible: true, show_text_overlay: true };
+const PROJECT_CATEGORIES = ["Games", "Web experiences", "Objects"] as const;
+const emptyProject = { title: "", description: "", href: "", tag: "", category: "Web experiences" as typeof PROJECT_CATEGORIES[number], is_visible: true, show_text_overlay: true };
 const emptySponsor = { name: "", website_url: "", balloon_text: "Your Brand Here", is_visible: true };
 const CATEGORY_COLORS: Record<string, string> = {
   feedback: "bg-muted text-muted-foreground",
@@ -198,7 +200,8 @@ export default function Admin() {
   const handleOpenDialog = (project?: Project) => {
     setEditingProject(project ?? null);
     setFormData(project ? {
-      title: project.title, description: project.description || "", href: project.href, tag: project.tag || "",
+      title: project.title, description: project.description || "", href: project.href === "#" ? "" : project.href, tag: project.tag || "",
+      category: projectPresentation(project).category,
       is_visible: project.is_visible, show_text_overlay: project.show_text_overlay,
     } : emptyProject);
     setDialogOpen(true);
@@ -210,7 +213,7 @@ export default function Admin() {
       toast.error("Title required", { description: "Please enter a project title." });
       return;
     }
-    const submitData = { ...formData, tag: formData.tag.trim() || null };
+    const submitData = { ...formData, href: projectHrefForSave(formData.href), tag: formData.tag.trim() || null };
     const ok = editingProject
       ? await attempt(() => updateProject.mutateAsync({ id: editingProject.id, ...submitData }), "Project updated!")
       : await attempt(() => createProject.mutateAsync({ ...submitData, color: DEFAULT_GRADIENT, image_url: null }), "Project created!");
@@ -334,10 +337,15 @@ export default function Admin() {
                     <Field id="description" label="Description">
                       <Input id="description" placeholder="A fun puzzle game" value={formData.description} onChange={(e) => setProjectField({ description: e.target.value })} />
                     </Field>
-                    <Field id="href" label="URL">
+                    <Field label="Category" hint="The label shown on the homepage card. Games get a “Play” link; the rest get “Explore”.">
+                      <div className="flex flex-wrap gap-2" role="group" aria-label="Category">
+                        {PROJECT_CATEGORIES.map((c) => <Button key={c} type="button" size="sm" variant={formData.category === c ? "default" : "outline"} aria-pressed={formData.category === c} onClick={() => setProjectField({ category: c })}>{c}</Button>)}
+                      </div>
+                    </Field>
+                    <Field id="href" label="URL" hint="Leave empty if there is no link yet; the card shows “In progress”.">
                       <Input id="href" type="url" placeholder="https://..." value={formData.href} onChange={(e) => setProjectField({ href: e.target.value })} />
                     </Field>
-                    <Field id="tag" label="Audience Tag" hint="Gold label shown on the card (leave empty for none)">
+                    <Field id="tag" label="Audience Tag" hint="Your own note. Not shown on the homepage.">
                       <Input id="tag" placeholder="Gamers, Foodies, Data Nerds..." value={formData.tag} onChange={(e) => setProjectField({ tag: e.target.value })} />
                     </Field>
                     <VisibilitySwitch id="visibility" hint="Hidden projects won't appear on the public site" checked={formData.is_visible} onChange={(is_visible) => setProjectField({ is_visible })} />
