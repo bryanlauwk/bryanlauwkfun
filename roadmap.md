@@ -13,3 +13,5 @@
 - [x] Verify homepage styling on phone and desktop, regression tests, and first-paint parity.
 - [x] Consolidate sign-in, admin and app alerts into one notification system and remove unused alert code.
 - [x] Enable supported router future flags and verify alerts, navigation, tests and first-paint parity.
+- [x] Refine the technical studio homepage with quieter framing, consistent hierarchy and balanced spacing; retain the photo and existing content.
+- [x] Verify phone, tablet, desktop, filters and first-paint parity after visual refinement.
