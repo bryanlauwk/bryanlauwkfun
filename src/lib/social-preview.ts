@@ -21,7 +21,7 @@ export function projectSocial(project: { id: string; title: string; description?
   else if (project.image_url?.startsWith("https://")) image = project.image_url;
   return {
     title: `${project.title} — 881230.studio`,
-    description: saved?.[3] ?? project.description ?? "A curious experiment by Bryan Lau Wai Kit. Open it and see what happens.",
+    description: project.description?.trim() || saved?.[3] || "A curious experiment by Bryan Lau Wai Kit. Open it and see what happens.",
     image,
     imageAlt: asset || image !== homepageSocial.image ? `${project.title} — project preview` : homepageSocial.imageAlt,
     canonical: `${SITE_URL}/drops/${slugFor(project)}`,
